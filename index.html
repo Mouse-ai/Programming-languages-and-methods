@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Шпаргалка ЯМП | Экзамен 2026 (Финальная v4)</title>
+    <style>
+        :root {
+            --bg: #ffffff; --bg-soft: #f7f7f5; --border: #e8e8e4;
+            --text: #37352f; --text-soft: #787774;
+            --accent: #2383e2; --accent-soft: #e7f3ff;
+            --trap: #e03e3e; --trap-soft: #fce8e8;
+            --ok: #0f7b6c; --ok-soft: #dbeddb;
+            --warn: #d9730d; --warn-soft: #fadec9;
+            --code-bg: #f4f4f0; --shadow: 0 1px 3px rgba(15,15,15,0.05);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; }
+        .layout { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar { width: 300px; background: var(--bg-soft); border-right: 1px solid var(--border); padding: 20px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; }
+        .sidebar h1 { font-size: 16px; font-weight: 700; margin-bottom: 4px; padding: 6px 8px; }
+        .sidebar .subtitle { font-size: 12px; color: var(--text-soft); padding: 0 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+        .search-box { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-size: 14px; margin-bottom: 14px; outline: none; }
+        .search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+        .nav-item { display: block; padding: 6px 8px; border-radius: 5px; cursor: pointer; font-size: 13px; color: var(--text); text-decoration: none; transition: background 0.15s; margin-bottom: 2px; }
+        .nav-item:hover { background: rgba(55,53,47,0.06); }
+        .nav-item.active { background: rgba(35,131,226,0.12); color: var(--accent); font-weight: 600; }
+
+        /* MAIN */
+        .main { flex: 1; max-width: 950px; padding: 50px 60px 100px; margin: 0 auto; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from {opacity:0; transform:translateY(6px);} to {opacity:1; transform:none;} }
+
+        h1.page-title { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .page-intro { font-size: 15px; color: var(--text-soft); margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 22px; font-weight: 700; margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+        h3 { font-size: 17px; font-weight: 600; margin: 20px 0 8px; }
+        p { margin-bottom: 10px; }
+        ul, ol { margin: 0 0 12px 20px; }
+        li { margin-bottom: 4px; }
+
+        code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: "SF Mono", "Monaco", "Consolas", monospace; font-size: 13px; color: #d63384; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", monospace; font-size: 13px; line-height: 1.5; margin: 10px 0 16px; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+
+        /* EXAM BLOCKS */
+        .exam-block { border-radius: 8px; padding: 16px 18px; margin: 16px 0; font-size: 14px; break-inside: avoid; }
+        .exam-say { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+        .exam-say::before { content: "🗣 ИДЕАЛЬНЫЙ УСТНЫЙ ОТВЕТ:"; font-weight: 700; color: var(--accent); display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.5px; }
+        .exam-code { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+        .exam-code::before { content: "💻 CODE REVIEW (МОИ ЗАДАЧИ):"; font-weight: 700; color: var(--ok); display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.5px; }
+        .exam-q { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+        .exam-q::before { content: "❓ ТОП-3 ДОП. ВОПРОСА:"; font-weight: 700; color: var(--warn); display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.5px; }
+
+        .trap { background: var(--trap-soft); border-left: 4px solid var(--trap); padding: 12px 16px; border-radius: 4px; margin: 12px 0; font-size: 14px; break-inside: avoid; }
+        .trap::before { content: "⚠️ ЛОВУШКА ЭКЗАМЕНАТОРА: "; font-weight: 700; color: var(--trap); }
+
+        .card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin: 12px 0; box-shadow: var(--shadow); break-inside: avoid; }
+        .card-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; break-inside: avoid; }
+        th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; }
+        th { background: var(--bg-soft); font-weight: 600; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .topbar { position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 60px; z-index: 10; display: flex; justify-content: space-between; align-items: center; margin: -50px -60px 30px; }
+        .breadcrumb { font-size: 13px; color: var(--text-soft); }
+        .btn { padding: 6px 12px; border: 1px solid var(--border); background: var(--bg); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.15s; }
+        .btn:hover { background: var(--bg-soft); }
+        .btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+        .btn.primary:hover { background: #1a6fc4; }
+
+        /* PRINT TOC */
+        .print-toc { display: none; }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main { padding: 20px; }
+            .topbar { margin: -20px -20px 20px; padding: 10px 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* =========================================
+           PRINT STYLES — GUARANTEED ALL TICKETS
+           ========================================= */
+        @media print {
+            @page { size: A4; margin: 12mm 10mm; }
+
+            body { font-size: 9.5pt; line-height: 1.35; color: #000; background: #fff; }
+
+            /* Hide UI elements */
+            .sidebar, .topbar, .search-box, .breadcrumb, .btn, .nav-item { display: none !important; }
+
+            /* Reset layout & Force ALL sections visible */
+            .layout { display: block; }
+            .main { max-width: 100%; padding: 0; margin: 0; }
+            .section {
+                display: block !important;
+                page-break-after: always;
+                visibility: visible !important;
+                opacity: 1 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .section:last-child { page-break-after: avoid; }
+
+            /* Print TOC at the very beginning */
+            .print-toc {
+                display: block !important;
+                page-break-after: always;
+                padding: 20px 0;
+            }
+            .print-toc h1 { font-size: 18pt; margin-bottom: 12px; text-align: center; }
+            .print-toc ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+            .print-toc li { padding: 3px 0; border-bottom: 1px dotted #ccc; font-size: 9pt; }
+            .print-toc li span { font-weight: 700; color: #2383e2; margin-right: 6px; }
+
+            /* Compact headings */
+            h1.page-title { font-size: 16pt; margin-bottom: 4px; padding-bottom: 4px; border-bottom: 2px solid #2383e2; }
+            .page-intro { font-size: 8.5pt; margin-bottom: 10px; padding-bottom: 6px; color: #555; }
+            h2 { font-size: 11pt; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #ddd; }
+            h3 { font-size: 9.5pt; margin: 8px 0 4px; }
+            p { margin-bottom: 4px; }
+            ul, ol { margin: 0 0 6px 14px; }
+            li { margin-bottom: 2px; }
+
+            /* Compact code */
+            pre { font-size: 7.5pt; padding: 6px 8px; margin: 4px 0 8px; border-radius: 3px; background: #f5f5f5 !important; color: #222 !important; border: 1px solid #ddd; }
+            pre code { font-size: 7.5pt; color: #222 !important; }
+            code { font-size: 8pt; padding: 1px 3px; background: #eee !important; color: #333 !important; border-radius: 2px; }
+
+            /* Compact blocks */
+            .exam-block { padding: 6px 10px; margin: 6px 0; font-size: 8.5pt; }
+            .exam-block::before { font-size: 7.5pt; margin-bottom: 2px; }
+            .trap { padding: 6px 10px; margin: 6px 0; font-size: 8.5pt; }
+            .trap::before { font-size: 7.5pt; }
+            .card { padding: 8px 10px; margin: 6px 0; box-shadow: none; border: 1px solid #ccc; }
+            .card-title { font-size: 9pt; margin-bottom: 3px; }
+
+            /* Tables compact */
+            table { font-size: 8pt; margin: 6px 0; }
+            th, td { padding: 3px 5px; }
+            th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+            .grid-2 { grid-template-columns: 1fr; gap: 4px; }
+
+            /* Preserve colors for exam blocks */
+            .exam-say { background: #e7f3ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .exam-code { background: #dbeddb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .exam-q { background: #fadec9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .trap { background: #fce8e8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+            /* Ticket number badge */
+            .section::before {
+                content: attr(data-ticket);
+                display: block;
+                font-size: 7.5pt;
+                color: #999;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <h1>📘 Шпаргалка ЯМП</h1>
+        <div class="subtitle">Экзамен 2026 • 16 билетов + Code Review</div>
+        <input type="text" class="search-box" id="searchInput" placeholder="🔍 Поиск по всем билетам...">
+
+        <a class="nav-item active" data-target="t1">1. Парадигмы программирования</a>
+        <a class="nav-item" data-target="t2">2. Представление чисел</a>
+        <a class="nav-item" data-target="t3">3. Указатели. Ссылки. Память</a>
+        <a class="nav-item" data-target="t4">4. Принципы ООП</a>
+        <a class="nav-item" data-target="t5">5. Системы контроля версий</a>
+        <a class="nav-item" data-target="t6">6. Перегрузка операторов</a>
+        <a class="nav-item" data-target="t7">7. Python / C API</a>
+        <a class="nav-item" data-target="t8">8. Регулярные языки и автоматы</a>
+        <a class="nav-item" data-target="t9">9. Виртуализация и Docker</a>
+        <a class="nav-item" data-target="t10">10. Методологии разработки</a>
+        <a class="nav-item" data-target="t11">11. Assembly (Intel syntax)</a>
+        <a class="nav-item" data-target="t12">12. Протокол HTTP</a>
+        <a class="nav-item" data-target="t13">13. Наследование</a>
+        <a class="nav-item" data-target="t14">14. Метапрограммирование</a>
+        <a class="nav-item" data-target="t15">15. Функциональное прогр.</a>
+        <a class="nav-item" data-target="t16">16. Технические интервью</a>
+        <a class="nav-item" data-target="t-code" style="margin-top:10px; border-top:1px solid #ddd; padding-top:10px;">🎯 Мои задачи (Code Review)</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="breadcrumb" id="breadcrumb">Билет 1 / Парадигмы</div>
+            <button class="btn primary" onclick="printAllTickets()">🖨 Печать всех билетов</button>
+        </div>
+
+        <!-- PRINT TABLE OF CONTENTS -->
+        <div class="print-toc">
+            <h1>📘 Шпаргалка ЯМП — Экзамен 2026</h1>
+            <p style="text-align:center; color:#666; margin-bottom:16px;">16 билетов + Анализ задач студента • Полный справочник для печати</p>
+            <ul>
+                <li><span>01</span> Парадигмы программирования</li>
+                <li><span>02</span> Представление чисел в компьютере</li>
+                <li><span>03</span> Указатели. Ссылки. Виды памяти</li>
+                <li><span>04</span> Принципы ООП</li>
+                <li><span>05</span> Системы контроля версий (Git)</li>
+                <li><span>06</span> Перегрузка операторов</li>
+                <li><span>07</span> Python / C API</li>
+                <li><span>08</span> Регулярные языки, автоматы, грамматики</li>
+                <li><span>09</span> Виртуализация и контейнеризация</li>
+                <li><span>10</span> Методологии разработки</li>
+                <li><span>11</span> Assembly Language: синтаксис Intel</li>
+                <li><span>12</span> Протокол HTTP</li>
+                <li><span>13</span> Наследование</li>
+                <li><span>14</span> Метапрограммирование</li>
+                <li><span>15</span> Функциональное программирование</li>
+                <li><span>16</span> Подходы в технических интервью</li>
+                <li><span>17</span> 🎯 Анализ моих задач за курс (Code Review)</li>
+            </ul>
+        </div>
+
+        <!-- ===== БИЛЕТ 1 ===== -->
+        <section class="section active" id="t1" data-ticket="Билет 01">
+            <h1 class="page-title">1. Парадигмы программирования</h1>
+            <div class="page-intro">Императивная, ООП, функциональная, логическая, декларативная, реактивная, метапрограммирование. Компиляция vs интерпретация.</div>
+
+            <div class="exam-block exam-say">
+                <b>Парадигма</b> — это стиль мышления и подход к написанию программ, определяющий, как мы моделируем вычисления. C++ является <b>мультипарадигменным</b> языком, поддерживающим императивный, объектно-ориентированный, функциональный и метапрограммирующий стили.
+            </div>
+
+            <h2>Карта парадигм</h2>
+            <div class="grid-2">
+                <div class="card"><div class="card-title">⚙️ Императивная / Процедурная</div>Программа = последовательность команд, изменяющих состояние. Акцент на <i>как</i> сделать. <code>C, C++, Python</code></div>
+                <div class="card"><div class="card-title">🏛 Объектно-ориентированная</div>Программа = совокупность взаимодействующих объектов (состояние + поведение). 4 кита: инкапсуляция, абстракция, наследование, полиморфизм. <code>Java, C++</code></div>
+                <div class="card"><div class="card-title">λ Функциональная</div>Вычисления = композиция чистых функций. Нет изменяемого состояния (immutable), нет циклов (замена на рекурсию/map/reduce). <code>Haskell, Lisp, F#</code></div>
+                <div class="card"><div class="card-title">🧠 Логическая / Декларативная</div>Описываем <i>что</i> должно быть получено, а не как. Программа = набор фактов и правил. <code>Prolog, SQL, HTML</code></div>
+                <div class="card"><div class="card-title">⚡ Реактивная</div>Значения текут по графу зависимостей. Автоматическое обновление при изменении исходных данных. <code>RxJS, Vue</code></div>
+                <div class="card"><div class="card-title">🎭 Метапрограммирование</div>Программы, которые генерируют, анализируют или модифицируют другие программы во время компиляции (шаблоны C++, макросы). </div>
+            </div>
+
+            <h2>Компиляция vs Интерпретация</h2>
+            <table>
+                <tr><th>Критерий</th><th>Компилируемые (C++)</th><th>Интерпретируемые (Python)</th></tr>
+                <tr><td>Выполнение</td><td>Исходник → машинный код → запуск</td><td>Построчный анализ и выполнение интерпретатором</td></tr>
+                <tr><td>Скорость</td><td>⚡ Быстро (~10⁹ оп/сек), оптимизации на этапе компиляции</td><td>🐢 Медленнее в 100–1000 раз (накладные расходы рантайма)</td></tr>
+                <tr><td>Ошибки</td><td>Ловятся все ошибки до запуска (статическая типизация)</td><td>Ошибки проявляются только в рантайме (динамическая типизация)</td></tr>
+                <tr><td>Портируемость</td><td>Нужна перекомпиляция под каждую архитектуру/ОС</td><td>Легче (нужен только интерпретатор для целевой ОС)</td></tr>
+            </table>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Почему Python медленнее C++?<br>
+                <b>О:</b> Динамическая типизация требует проверки типов в рантай各е, все переменные — объекты в куче (heap), присутствует Garbage Collector, нет Ahead-of-Time компиляции в машинный код.
+            </div>
+
+            <div class="exam-block exam-code">
+                На code review могут спросить: «Какая парадигма использована в вашем решении?» Если использовали рекурсию и `std::transform` — это элементы ФП. Если классы с приватными полями — ООП. Если шаблоны с `enable_if` — метапрограммирование.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 2 ===== -->
+        <section class="section" id="t2" data-ticket="Билет 02">
+            <h1 class="page-title">2. Представление чисел в компьютере</h1>
+            <div class="page-intro">Целые типы, IEEE 754 (float/double), мантисса, порядок, NaN, длинная арифметика.</div>
+
+            <div class="exam-block exam-say">
+                Целые числа хранятся в двоичной системе с <b>дополнением до двух</b>. Числа с плавающей точкой хранятся по стандарту <b>IEEE 754</b>: знак (1 бит) + порядок со смещением (8/11 бит) + мантисса (23/52 бита). Смещение (bias) добавляется к порядку, чтобы избежать хранения отрицательных экспонент и позволить сравнивать float как целые числа.
+            </div>
+
+            <h2>IEEE 754: структура</h2>
+            <table>
+                <tr><th>Часть</th><th>Float (32 бита)</th><th>Double (64 бита)</th></tr>
+                <tr><td>Знак</td><td>1 бит</td><td>1 бит</td></tr>
+                <tr><td>Порядок (со смещением)</td><td>8 бит (смещение +127)</td><td>11 бит (смещение +1023)</td></tr>
+                <tr><td>Мантисса</td><td>23 бита</td><td>52 бита</td></tr>
+            </table>
+            <pre><code>Формула: (−1)^sign × 1.мантисса × 2^(порядок − смещение)
+Пример: 0.25 в float = 1.0 × 2^(−2)
+знак=0, порядок=−2+127=125 (01111101), мантисса=000...0</code></pre>
+
+            <h2>Особые значения IEEE 754</h2>
+            <table>
+                <tr><th>Значение</th><th>Порядок</th><th>Мантисса</th></tr>
+                <tr><td>+0 / −0</td><td>все 0</td><td>все 0</td></tr>
+                <tr><td>±∞</td><td>все 1</td><td>все 0</td></tr>
+                <tr><td><b>NaN</b> (Not a Number)</td><td>все 1</td><td>≠ 0</td></tr>
+            </table>
+
+            <div class="trap"><code>NaN != NaN</code> — это истина! Проверяй через <code>std::isnan()</code>. Деление 0.0/0.0 или log(−1) дают NaN.</div>
+            <div class="trap">0.1 + 0.2 != 0.3 из-за округлений в двоичной системе. Для денег используй <code>long long</code> (копейки) или длинную арифметику.</div>
+
+            <h2>Длинная арифметика</h2>
+            <p>Когда <code>long long</code> не хватает (1000!, 2^2000) — число хранится как массив цифр (по одной или несколько в ячейке). Умножение/сложение выполняется поразрядно с переносом (carry) в следующий разряд, как в столбик.</p>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Почему порядок хранится со смещением?<br>
+                <b>О:</b> Чтобы хранить только неотрицательные значения в битах порядка и позволить аппаратно сравнивать float'ы как целые числа (для сортировки).<br><br>
+                <b>В:</b> Сколько мусорных значений в float?<br>
+                <b>О:</b> NaN: 2^24 − 2 значения (2^23 мантисс × 2 знака, минус ±∞).
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 3 ===== -->
+        <section class="section" id="t3" data-ticket="Билет 03">
+            <h1 class="page-title">3. Указатели. Ссылки. Виды памяти</h1>
+            <div class="page-intro">Стек vs куча, арифметика указателей, new/delete, ссылки, L-value/R-value.</div>
+
+            <div class="exam-block exam-say">
+                <b>Указатель</b> — переменная, хранящая адрес другого объекта. <b>Ссылка</b> — псевдоним (alias) существующего объекта, не может быть null и не может быть переназначена. Память делится на: стек (локальные переменные, быстрый, ограничен), куча/heap (динамическая, new/delete), статическая (глобальные, static).
+            </div>
+
+            <h2>Виды памяти</h2>
+            <table>
+                <tr><th>Тип</th><th>Что хранит</th><th>Время жизни</th></tr>
+                <tr><td><b>Стек</b></td><td>Локальные переменные, аргументы функций</td><td>До выхода из scope (автоматическая очистка)</td></tr>
+                <tr><td><b>Куча (heap)</b></td><td>Динамическая память (new)</td><td>Пока не вызван delete (ручное управление)</td></tr>
+                <tr><td><b>Статическая</b></td><td>Глобальные переменные, static поля</td><td>Вся программа (сегмент данных)</td></tr>
+            </table>
+
+            <h2>Указатели vs Ссылки</h2>
+            <table>
+                <tr><th>Свойство</th><th>Указатель <code>int*</code></th><th>Ссылка <code>int&amp;</code></th></tr>
+                <tr><td>Инициализация</td><td>Можно позже (или nullptr)</td><td>Обязательно сразу при объявлении</td></tr>
+                <tr><td>Переприсваивание</td><td>✅ Можно</td><td>❌ Нельзя (меняет значение целевого объекта)</td></tr>
+                <tr><td>Null</td><td><code>nullptr</code></td><td>Не бывает</td></tr>
+                <tr><td>Размер (x64)</td><td>8 байт</td><td>8 байт (скрытый указатель под капотом)</td></tr>
+            </table>
+
+            <div class="exam-block exam-code">
+                <b>Из моих задач:</b> Я использовал безопасный модуль для отрицательных чисел: <code>(T2_min % mod + mod) % mod</code>. Это классический и правильный способ избежать UB в C++, где <code>-5 % 1440 = -5</code>, а не 1435. Также я применял передачу по константной ссылке <code>const T&amp;</code> для избежания копирования больших объектов.
+            </div>
+
+            <div class="trap">
+                <b>3 смертных греха:</b><br>
+                1. <code>delete p</code> вместо <code>delete[] p</code> для массива → утечка памяти.<br>
+                2. Double free → краш программы.<br>
+                3. Забыть delete → memory leak.<br>
+                <b>Решение:</b> использовать умные указатели (<code>unique_ptr</code>) или контейнеры (<code>vector</code>).
+            </div>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Что будет, если не инициализировать локальную переменную?<br>
+                <b>О:</b> Там будет мусор со стека. Стек не очищается при выходе из функции, указатель вершины просто сдвигается.<br><br>
+                <b>В:</b> Зачем <code>std::move</code>?<br>
+                <b>О:</b> Он не перемещает данные! Он только преобразует l-value в r-value reference, чтобы вызвался move-конструктор и произошло перемещение владения ресурсом без копирования.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 4 ===== -->
+        <section class="section" id="t4" data-ticket="Билет 04">
+            <h1 class="page-title">4. Принципы ООП</h1>
+            <div class="page-intro">4 кита, классы, конструкторы, this, RAII, static, инварианты.</div>
+
+            <div class="exam-block exam-say">
+                ООП строится на 4 принципах: <b>инкапсуляция</b> (сокрытие данных + объединение данных и методов), <b>абстракция</b> (выделение существенного, сокрытие реализации), <b>наследование</b> (отношение «является»), <b>полиморфизм</b> (один интерфейс — разное поведение через виртуальные функции).
+            </div>
+
+            <h2>Ключевые элементы класса</h2>
+            <pre><code>class BankAccount {
+private:                    // приватные поля (инкапсуляция)
+    double balance_;
+public:                     // публичный интерфейс (абстракция)
+    explicit BankAccount(double b) : balance_(b) {}  // список инициализации
+    void deposit(double x) { if (x > 0) balance_ += x; } // проверка инварианта
+    double getBalance() const { return balance_; }   // const-метод
+    ~BankAccount() = default;
+};</code></pre>
+
+            <h2>Важные концепции</h2>
+            <ul>
+                <li><b>Список инициализации</b> (<code>: field_(val)</code>) — эффективнее присваивания в теле, так как поле сразу создаётся с нужным значением, а не инициализируется мусором, а потом перезаписывается.</li>
+                <li><b>explicit</b> — запрещает неявные приведения типов через конструктор с одним аргументом.</li>
+                <li><b>RAII</b> (Resource Acquisition Is Initialization): ресурс захватывается в конструкторе, освобождается в деструкторе. Основа безопасного C++ (например, <code>std::lock_guard</code> или <code>ifstream</code>).</li>
+                <li><b>Инварианты класса</b> — логическое условие, которое <b>всегда истинно</b> для объекта (кроме момента внутри метода). Пример: баланс ≥ 0.</li>
+                <li><b>Static</b> поля и методы принадлежат <b>классу</b>, а не объекту. Не увеличивают размер объекта. У static-методов нет указателя <code>this</code>.</li>
+            </ul>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Чем struct отличается от class?<br>
+                <b>О:</b> Только уровнем доступа по умолчанию: struct → public, class → private.<br><br>
+                <b>В:</b> Зачем const после метода?<br>
+                <b>О:</b> Гарантирует, что метод не меняет состояние объекта. <code>this</code> становится <code>const T*</code>. Позволяет вызывать метод на const-объектах.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 5 ===== -->
+        <section class="section" id="t5" data-ticket="Билет 05">
+            <h1 class="page-title">5. Системы контроля версий</h1>
+            <div class="page-intro">Git под капотом: DAG, SHA-1, снапшоты, merge vs rebase, ветвление.</div>
+
+            <div class="exam-block exam-say">
+                Git — распределённая VCS. Хранит <b>снапшоты</b> (полные состояния файловой системы), а не патчи (разницы). Каждый объект хешируется алгоритмом SHA-1. История — направленный ациклический граф (DAG). Три типа объектов: blob (содержимое файла), tree (структура каталога), commit (мета + ссылка на tree + родитель).
+            </div>
+
+            <h2>Состояния файла</h2>
+            <ol>
+                <li><b>Untracked</b> — новый, не добавлен в Git.</li>
+                <li><b>Modified</b> — изменён, но не добавлен в индекс.</li>
+                <li><b>Staged</b> — в индексе, готов к коммиту.</li>
+                <li><b>Committed</b> — зафиксирован в локальной базе.</li>
+            </ol>
+
+            <h2>Merge vs Rebase</h2>
+            <table>
+                <tr><th>Merge</th><th>Rebase</th></tr>
+                <tr><td>Создаёт merge-коммит с двумя родителями</td><td>Переносит коммиты текущей ветки на вершину целевой</td></tr>
+                <tr><td>Сохраняет реальную, нелинейную историю</td><td>Делает историю линейной и «чистой»</td></tr>
+                <tr><td>Безопасно для публичных веток</td><td>Переписывает историю (опасно для общих веток!)</td></tr>
+            </table>
+
+            <div class="trap"><b>НИКОГДА</b> не делай rebase на публичной ветке, с которой работают другие разработчики. Это ломает историю у всей команды.</div>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Почему Git хранит снапшоты, а не патчи?<br>
+                <b>О:</b> Быстрое восстановление любого состояния, целостность через SHA-1, эффективное хранение (неизменённые файлы = ссылки на предыдущие blob'и, а не дубликаты).<br><br>
+                <b>В:</b> Что такое fast-forward merge?<br>
+                <b>О:</b> Когда целевая ветка — прямой потомок текущей. Git просто сдвигает указатель ветки вперёд, без создания нового merge-коммита.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 6 ===== -->
+        <section class="section" id="t6" data-ticket="Билет 06">
+            <h1 class="page-title">6. Перегрузка операторов</h1>
+            <div class="page-intro">friend, методы vs свободные функции, префикс/постфикс, spaceship &lt;=&gt;.</div>
+
+            <div class="exam-block exam-say">
+                Перегрузка операторов позволяет пользовательским типам вести себя как встроенные (алгебраическая семантика). Делает код декларативным (<code>c = a + b</code> вместо <code>c.add(a, b)</code>). Нельзя перегружать: <code>.</code>, <code>::</code>, <code>?:</code>, <code>sizeof</code>.
+            </div>
+
+            <h2>Метод vs Свободная функция</h2>
+            <table>
+                <tr><th>Как метод класса</th><th>Как свободная функция (friend)</th></tr>
+                <tr><td>Левый операнд = <code>this</code></td><td>Левый операнд может быть любым типом</td></tr>
+                <tr><td><code>a += b</code>, <code>++a</code></td><td><code>cout &lt;&lt; obj</code>, <code>5 + vec</code></td></tr>
+            </table>
+
+            <h2>Префикс vs Постфикс ++</h2>
+            <pre><code>Counter&amp; operator++();        // префикс: возвращает новое (ссылку)
+Counter  operator++(int);     // постфикс: int-заглушка, возвращает старое (копию)</code></pre>
+
+            <h2>🚀 Spaceship &lt;=&gt; (C++20)</h2>
+            <pre><code>#include &lt;compare&gt;
+auto operator&lt;=&gt;(const Point&amp; o) const = default;
+// Компилятор автоматически генерирует ==, !=, &lt;, &gt;, &lt;=, &gt;=</code></pre>
+
+            <table>
+                <tr><th>Тип ordering</th><th>Когда использовать</th><th>Примеры</th></tr>
+                <tr><td><code>strong_ordering</code></td><td>Полная упорядоченность, равенство = эквивалентность</td><td><code>int</code>, <code>string</code></td></tr>
+                <tr><td><code>weak_ordering</code></td><td>Эквивалентность без строгого равенства</td><td>регистронезависимые строки</td></tr>
+                <tr><td><code>partial_ordering</code></td><td>Есть несравнимые значения</td><td><code>double</code> (из-за NaN)</td></tr>
+            </table>
+
+            <div class="exam-block exam-code">
+                <b>Из моих задач:</b> Я реализовывал перегрузку через методы класса для изменяющих операторов (<code>+=</code>), возвращая <code>*this</code> по ссылке, и через свободные функции для симметричных операторов (<code>+</code>), возвращая новый объект по значению.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 7 ===== -->
+        <section class="section" id="t7" data-ticket="Билет 07">
+            <h1 class="page-title">7. Python / C API</h1>
+            <div class="page-intro">Создание нативных расширений Python на C для производительности.</div>
+
+            <div class="exam-block exam-say">
+                Python/C API позволяет писать расширения на C, которые вызываются из Python. Это даёт ускорение в 100×+ для узких мест (вычислений). Структура: C-функция → таблица методов (<code>PyMethodDef</code>) → описание модуля (<code>PyModuleDef</code>) → точка входа (<code>PyInit_name</code>). Сборка через <code>setuptools</code>.
+            </div>
+
+            <h2>Структура расширения</h2>
+            <pre><code>#include &lt;Python.h&gt;
+
+// 1. Нативная функция
+static PyObject* my_sum(PyObject* self, PyObject* args) {
+    int a, b;
+    if (!PyArg_ParseTuple(args, "ii", &amp;a, &amp;b)) return NULL;
+    return PyLong_FromLong(a + b);
+}
+
+// 2. Таблица методов (терминатор {NULL, NULL, 0, NULL})
+static PyMethodDef methods[] = {
+    {"sum", my_sum, METH_VARARGS, "Sum two ints"},
+    {NULL, NULL, 0, NULL}
+};
+
+// 3. Модуль
+static struct PyModuleDef module = {
+    PyModuleDef_HEAD_INIT, "mymodule", "Doc", -1, methods
+};
+
+// 4. Точка входа
+PyMODINIT_FUNC PyInit_mymodule(void) {
+    return PyModule_Create(&amp;module);
+}</code></pre>
+
+            <h2>Флаги вызова</h2>
+            <table>
+                <tr><th>Флаг</th><th>Описание</th></tr>
+                <tr><td><code>METH_VARARGS</code></td><td>Позиционные аргументы как tuple (через <code>PyArg_ParseTuple</code>)</td></tr>
+                <tr><td><code>METH_KEYWORDS</code></td><td>+ именованные аргументы (через <code>PyArg_ParseTupleAndKeywords</code>)</td></tr>
+                <tr><td><code>METH_NOARGS</code></td><td>Без аргументов</td></tr>
+            </table>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Зачем .pyi файлы?<br>
+                <b>О:</b> Type hints для статической типизации и автодополнения в IDE. Python их не исполняет, но линтеры (mypy) и редакторы используют.<br><br>
+                <b>В:</b> Что такое GIL и как он влияет на C-расширения?<br>
+                <b>О:</b> Global Interpreter Lock блокирует выполнение байт-кода Python в нескольких потоках. При длительных вычислениях в C нужно отпускать GIL через <code>Py_BEGIN_ALLOW_THREADS</code> для истинной многопоточности.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 8 ===== -->
+        <section class="section" id="t8" data-ticket="Билет 08">
+            <h1 class="page-title">8. Регулярные языки, автоматы, грамматики</h1>
+            <div class="page-intro">Регулярные выражения, ДКА/НКА, иерархия Хомского, деревья разбора.</div>
+
+            <div class="exam-block exam-say">
+                <b>Регулярный язык</b> определяется индуктивно: ε ∈ L, σ ∈ L, замкнут относительно конкатенации, объединения и итерации (*). <b>Конечный автомат</b> (Q, Σ, q₀, δ, F) распознаёт регулярные языки. <b>ДКА</b> — один переход на символ, <b>НКА</b> — несколько (или ε-переходы). Любой НКА можно преобразовать в эквивалентный ДКА.
+            </div>
+
+            <h2>Иерархия Хомского</h2>
+            <table>
+                <tr><th>Тип</th><th>Название</th><th>Правила</th><th>Автомат</th></tr>
+                <tr><td>0</td><td>Рекурсивно перечислимые</td><td>α → β (любые)</td><td>Машина Тьюринга</td></tr>
+                <tr><td>1</td><td>Контекстно-зависимые</td><td>αAβ → αγβ (|γ|≥1)</td><td>Линейно ограниченный автомат</td></tr>
+                <tr><td>2</td><td>Контекстно-свободные</td><td>A → γ</td><td>Магазинный автомат (Pushdown)</td></tr>
+                <tr><td>3</td><td>Регулярные</td><td>A → aB | a</td><td>Конечный автомат (DFA/NFA)</td></tr>
+            </table>
+
+            <h2>Дерево разбора</h2>
+            <p>Графическое представление вывода: корень = аксиома S, внутренние узлы = нетерминалы, листья = терминалы. Если у слова <b>несколько деревьев разбора</b> — грамматика <b>неоднозначная</b> (плохо для языков программирования, пример: "dangling else").</p>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Как компилятор находит синтаксические ошибки?<br>
+                <b>О:</b> Строит дерево разбора (AST) по грамматике. Если не может применить ни одно правило или оказался в непринимающем состоянии автомата — выдаёт Syntax Error.<br><br>
+                <b>В:</b> Алгоритм Ахо-Корасик?<br>
+                <b>О:</b> Поиск множества паттернов за один проход O(N + M + Z). Строит автомат по набору строк. Используется в антивирусах и поиске.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 9 ===== -->
+        <section class="section" id="t9" data-ticket="Билет 09">
+            <h1 class="page-title">9. Виртуализация и контейнеризация</h1>
+            <div class="page-intro">Гипервизоры, VM vs контейнеры, Docker, CI/CD.</div>
+
+            <div class="exam-block exam-say">
+                <b>Виртуализация</b> — эмуляция железа (полная изоляция, своё ядро). <b>Контейнеризация</b> — изоляция процессов на уровне ОС (общее ядро). Docker: образ = рецепт (read-only), контейнер = запущенный экземпляр.
+            </div>
+
+            <h2>VM vs Контейнеры</h2>
+            <table>
+                <tr><th>Критерий</th><th>Виртуальная машина</th><th>Контейнер (Docker)</th></tr>
+                <tr><td>Изоляция</td><td>Полная (своё ядро ОС)</td><td>На уровне процессов (общее ядро хоста)</td></tr>
+                <tr><td>Размер / Запуск</td><td>ГБ / минуты</td><td>МБ / секунды</td></tr>
+                <tr><td>Производительность</td><td>Накладные расходы гипервизора</td><td>Почти нативная</td></tr>
+            </table>
+
+            <h2>Dockerfile</h2>
+            <pre><code>FROM ubuntu:22.04
+RUN apt-get update &amp;&amp; apt-get install -y g++ cmake
+WORKDIR /app
+COPY . .
+RUN cmake . &amp;&amp; make
+CMD ["./my_app"]</code></pre>
+
+            <h2>CI/CD (Continuous Integration / Delivery)</h2>
+            <p>Автоматизированный конвейер: Push → Build (сборка Docker-образа) → Test (автоматические тесты) → Deploy. Выявляет ошибки на ранних стадиях, обеспечивает воспроизводимость окружения ("works on my machine" больше не существует).</p>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Зачем slim-образы?<br>
+                <b>О:</b> Урезанные версии без лишних пакетов. Меньше размер → быстрее сборка/деплой, меньше поверхность для атак (security).<br><br>
+                <b>В:</b> Что такое EPT/NPT?<br>
+                <b>О:</b> Аппаратная двухуровневая трансляция памяти. Ускоряет виртуализацию за счёт прямой адресации гостевой ОС → физическая память, минуя сложные таблицы гипервизора.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 10 ===== -->
+        <section class="section" id="t10" data-ticket="Билет 10">
+            <h1 class="page-title">10. Методологии разработки</h1>
+            <div class="page-intro">Waterfall, Agile, Scrum, TDD, BDD, Kanban, роли.</div>
+
+            <div class="exam-block exam-say">
+                Методологии решают проблемы коммуникации, планирования и организации. <b>Waterfall</b> — каскадная, чёткие этапы, нет гибкости. <b>Agile</b> — итеративная, адаптация к изменениям. <b>Scrum</b> — фреймворк Agile со спринтами. <b>TDD</b> — Red-Green-Refactor. <b>Kanban</b> — визуализация + WIP-лимиты.
+            </div>
+
+            <h2>Scrum</h2>
+            <ul>
+                <li><b>Роли:</b> Product Owner (владеет бэклогом), Scrum Master (фасилитатор), Development Team (самоорганизующаяся, 5–9 чел).</li>
+                <li><b>Артефакты:</b> Product Backlog, Sprint Backlog, Increment.</li>
+                <li><b>События:</b> Sprint (1–4 нед), Daily Scrum, Sprint Review, Sprint Retrospective.</li>
+            </ul>
+
+            <h2>TDD: Red → Green → Refactor</h2>
+            <ol>
+                <li><span style="color:var(--trap)">Red</span> — пишем падающий тест (формализация спецификации).</li>
+                <li><span style="color:var(--ok)">Green</span> — пишем минимальный код для прохождения теста.</li>
+                <li><span style="color:var(--accent)">Refactor</span> — улучшаем архитектуру, тесты остаются зелёными.</li>
+            </ol>
+
+            <h2>Kanban</h2>
+            <p>WIP-лимиты (Work In Progress): не начинай новую задачу, пока не закончена текущая. Выявляет «бутылочные горлышки» процесса.</p>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Когда использовать Waterfall?<br>
+                <b>О:</b> Регулируемые отрасли (медицина, авиация), стабильные требования, высокая цена ошибки.<br><br>
+                <b>В:</b> В чём отличие TDD и BDD?<br>
+                <b>О:</b> TDD пишет тесты разработчик (язык кода). BDD пишет сценарии бизнес/аналитик (язык бизнеса: Given-When-Then), которые автоматически становятся тестами (Cucumber).
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 11 ===== -->
+        <section class="section" id="t11" data-ticket="Билет 11">
+            <h1 class="page-title">11. Assembly Language: синтаксис Intel</h1>
+            <div class="page-intro">Регистры x86-64, конвейер CPU, System V ABI, инструкции.</div>
+
+            <div class="exam-block exam-say">
+                Ассемблер — человекочитаемая форма машинного кода. Архитектура x86-64 (CISC снаружи, RISC внутри через микрооперации). Конвейер CPU: 5 стадий. Соглашение о вызовах System V AMD64: аргументы в RDI, RSI, RDX, RCX, R8, R9; возврат в RAX.
+            </div>
+
+            <h2>Регистры общего назначения</h2>
+            <table>
+                <tr><th>64-бит</th><th>Назначение</th><th>ABI (System V)</th></tr>
+                <tr><td>RAX</td><td>Аккумулятор</td><td>Возвращаемое значение</td></tr>
+                <tr><td>RDI, RSI, RDX, RCX, R8, R9</td><td>Общие</td><td>Аргументы 1–6</td></tr>
+                <tr><td>RSP</td><td>Stack pointer</td><td>Callee-saved</td></tr>
+                <tr><td>RBP</td><td>Base/frame pointer</td><td>Callee-saved</td></tr>
+                <tr><td>RBX, R12–R15</td><td>Общие</td><td>Callee-saved</td></tr>
+                <tr><td>RIP</td><td>Instruction pointer</td><td>—</td></tr>
+            </table>
+
+            <h2>Основные инструкции</h2>
+            <pre><code>mov dst, src       ; dst = src
+add/sub dst, src   ; dst ±= src
+inc/dec dst        ; dst++ / dst--
+imul dst, src      ; знаковое умножение
+cmp a, b           ; a - b → флаги (не сохраняет результат)
+test a, b          ; a &amp; b → флаги
+jmp label          ; безусловный переход
+je/jne/jg/jl label ; условные переходы по флагам (ZF, SF, OF)
+call func / ret    ; вызов / возврат</code></pre>
+
+            <h2>Пролог / Эпилог функции</h2>
+            <pre><code>my_func:
+    push rbp          ; сохранить старый frame pointer
+    mov rbp, rsp      ; установить новый frame
+    sub rsp, 32       ; выделить место под локальные переменные
+    ; ... тело функции ...
+    mov rsp, rbp      ; эпилог: восстановить стек
+    pop rbp
+    ret</code></pre>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> CISC vs RISC?<br>
+                <b>О:</b> CISC: сложные инструкции, переменная длина, больше логики в железе. RISC: простые, фикс. длина, логика перенесена в компилятор. x86 — CISC снаружи, RISC внутри.<br><br>
+                <b>В:</b> Что такое hazards конвейера?<br>
+                <b>О:</b> Data hazard (зависимость по данным), Control hazard (условный переход). Решения: NOP (пустые такты), предсказание ветвлений.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 12 ===== -->
+        <section class="section" id="t12" data-ticket="Билет 12">
+            <h1 class="page-title">12. Протокол HTTP</h1>
+            <div class="page-intro">Клиент-сервер, структура запроса, методы, идемпотентность, URL, cookies, Postman, статус-коды.</div>
+
+            <div class="exam-block exam-say">
+                HTTP (HyperText Transfer Protocol) — протокол взаимодействия клиента и сервера. Клиент формирует запрос, сервер его обрабатывает и возвращает ответ. HTTP является <b>stateless-протоколом</b>, поэтому состояние пользователя обычно хранится через cookies и сессии. Запрос состоит из метода, URL, заголовков и тела запроса.
+            </div>
+
+            <h2>Клиент-серверная модель</h2>
+
+            <pre><code>Клиент
+   ↓ HTTP Request
+Сервер
+   ↓ HTTP Response
+Клиент получает ответ</code></pre>
+
+            <div class="card">
+                <div class="card-title">💡 Что делает сервер?</div>
+                Анализирует метод, URL, заголовки и тело запроса, затем формирует HTTP-ответ.
+            </div>
+
+            <h2>Структура HTTP-запроса</h2>
+
+            <pre><code>POST /users HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Authorization: Bearer token
+
+{
+    "name": "Alex",
+    "age": 20
+}</code></pre>
+
+            <ul>
+                <li><b>POST</b> — HTTP-метод.</li>
+                <li><b>/users</b> — путь к ресурсу.</li>
+                <li><b>HTTP/1.1</b> — версия протокола.</li>
+                <li><b>Headers</b> — дополнительная информация.</li>
+                <li><b>Body</b> — полезные данные.</li>
+            </ul>
+
+            <div class="trap">
+                Между заголовками и телом запроса обязательно находится пустая строка. Она отделяет Headers от Body.
+            </div>
+
+            <h2>HTTP-методы</h2>
+
+            <table>
+                <tr>
+                    <th>Метод</th>
+                    <th>Назначение</th>
+                    <th>Идемпотентный?</th>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>Получить данные</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>Создать новый ресурс</td>
+                    <td>❌</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>Полностью заменить ресурс</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td>Частично изменить ресурс</td>
+                    <td>❌ Обычно нет</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>Удалить ресурс</td>
+                    <td>✅</td>
+                </tr>
+            </table>
+
+            <h2>PUT vs PATCH</h2>
+
+            <table>
+                <tr>
+                    <th>PUT</th>
+                    <th>PATCH</th>
+                </tr>
+                <tr>
+                    <td>Полная замена объекта</td>
+                    <td>Частичное изменение</td>
+                </tr>
+                <tr>
+                    <td>Нужно передавать все поля</td>
+                    <td>Передаются только изменяемые поля</td>
+                </tr>
+                <tr>
+                    <td>Идемпотентный</td>
+                    <td>Обычно неидемпотентный</td>
+                </tr>
+            </table>
+
+            <div class="card">
+                <div class="card-title">🎓 Легко запомнить</div>
+                PUT — полный ремонт квартиры.<br>
+                PATCH — подкрасить одну стену.
+            </div>
+
+            <h2>Идемпотентность</h2>
+
+            <p>
+                Метод называется идемпотентным, если повторное выполнение запроса приводит к тому же результату и не изменяет состояние сервера дополнительно.
+            </p>
+
+            <pre><code>DELETE /user/5
+DELETE /user/5
+DELETE /user/5</code></pre>
+
+            <p>
+                После первого удаления пользователя уже нет, поэтому дальнейшие запросы ничего не меняют.
+            </p>
+
+            <h2>URL и Query Parameters</h2>
+
+            <pre><code>https://site.com/users?page=2&limit=20</code></pre>
+
+            <table>
+                <tr>
+                    <th>Часть</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td>Протокол</td>
+                    <td>https</td>
+                </tr>
+                <tr>
+                    <td>Домен</td>
+                    <td>site.com</td>
+                </tr>
+                <tr>
+                    <td>Путь</td>
+                    <td>/users</td>
+                </tr>
+                <tr>
+                    <td>Query параметры</td>
+                    <td>page=2&limit=20</td>
+                </tr>
+            </table>
+
+            <p><b>Параметры используются для:</b></p>
+
+            <ul>
+                <li>пагинации;</li>
+                <li>фильтрации;</li>
+                <li>поиска;</li>
+                <li>сортировки;</li>
+                <li>реферальных ссылок;</li>
+                <li>аналитики.</li>
+            </ul>
+
+            <h2>Пагинация</h2>
+
+            <pre><code>GET /posts?page=3&limit=10</code></pre>
+
+            <p>
+                Позволяет не загружать сразу весь объём данных, уменьшает нагрузку на сервер и ускоряет работу интерфейса.
+            </p>
+
+            <h2>Полезные заголовки</h2>
+
+            <table>
+                <tr>
+                    <th>Header</th>
+                    <th>Назначение</th>
+                </tr>
+                <tr>
+                    <td>Host</td>
+                    <td>Имя сервера</td>
+                </tr>
+                <tr>
+                    <td>Content-Type</td>
+                    <td>Тип тела запроса</td>
+                </tr>
+                <tr>
+                    <td>Accept</td>
+                    <td>Желаемый формат ответа</td>
+                </tr>
+                <tr>
+                    <td>Authorization</td>
+                    <td>Авторизация</td>
+                </tr>
+                <tr>
+                    <td>User-Agent</td>
+                    <td>Информация о клиенте</td>
+                </tr>
+                <tr>
+                    <td>Cookie</td>
+                    <td>Передача cookies</td>
+                </tr>
+            </table>
+
+            <h2>Cookies и Stateless</h2>
+
+            <div class="card">
+                <div class="card-title">🍪 Cookies</div>
+                Небольшой фрагмент данных, который сервер отправляет клиенту через Set-Cookie, а браузер автоматически возвращает обратно в следующих запросах через Cookie.
+            </div>
+
+            <ul>
+                <li>хранение сессии;</li>
+                <li>авторизация;</li>
+                <li>настройки пользователя;</li>
+                <li>отслеживание активности.</li>
+            </ul>
+
+            <pre><code>Сервер → Set-Cookie
+Браузер сохраняет cookie
+Следующий запрос → Cookie</code></pre>
+
+            <div class="trap">
+                HTTP не хранит состояние между запросами. Именно cookies позволяют серверу "узнавать" пользователя.
+            </div>
+
+            <h2>GET с Body — плохая практика</h2>
+
+            <div class="trap">
+                Формально стандарт допускает тело у GET-запросов, но большинство серверов и браузеров его игнорируют. Использовать body в GET не рекомендуется.
+            </div>
+
+            <p>Лучше:</p>
+
+            <pre><code>GET /users?name=Boris</code></pre>
+
+            <h2>Статус-коды HTTP</h2>
+
+            <table>
+                <tr>
+                    <th>Код</th>
+                    <th>Описание</th>
+                </tr>
+                <tr>
+                    <td>200 OK</td>
+                    <td>Успех</td>
+                </tr>
+                <tr>
+                    <td>201 Created</td>
+                    <td>Ресурс создан</td>
+                </tr>
+                <tr>
+                    <td>400 Bad Request</td>
+                    <td>Ошибка клиента</td>
+                </tr>
+                <tr>
+                    <td>401 Unauthorized</td>
+                    <td>Нет авторизации</td>
+                </tr>
+                <tr>
+                    <td>403 Forbidden</td>
+                    <td>Доступ запрещён</td>
+                </tr>
+                <tr>
+                    <td>404 Not Found</td>
+                    <td>Ресурс не найден</td>
+                </tr>
+                <tr>
+                    <td>500 Internal Server Error</td>
+                    <td>Ошибка сервера</td>
+                </tr>
+                <tr>
+                    <td>503 Service Unavailable</td>
+                    <td>Сервис недоступен</td>
+                </tr>
+            </table>
+
+            <h2>Postman</h2>
+
+            <p>Postman — инструмент для тестирования API.</p>
+
+            <ul>
+                <li>отправка HTTP-запросов вручную;</li>
+                <li>редактирование URL, Headers и Body;</li>
+                <li>просмотр ответов сервера;</li>
+                <li>создание коллекций запросов;</li>
+                <li>использование переменных окружения;</li>
+                <li>автоматизация тестов.</li>
+            </ul>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Почему HTTP называют stateless?<br>
+                <b>О:</b> Сервер не хранит состояние между запросами. Для этого используются cookies и сессии.<br><br>
+
+                <b>В:</b> Чем PUT отличается от PATCH?<br>
+                <b>О:</b> PUT полностью заменяет ресурс, PATCH изменяет только указанные поля.<br><br>
+
+                <b>В:</b> Можно ли отправлять body в GET?<br>
+                <b>О:</b> Формально можно, но большинство серверов его игнорируют, поэтому используется Query String.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 13 ===== -->
+        <section class="section" id="t13" data-ticket="Билет 13">
+            <h1 class="page-title">13. Наследование</h1>
+            <div class="page-intro">Виды наследования, виртуальные функции, ромбовидная проблема, абстрактные классы.</div>
+
+            <div class="exam-block exam-say">
+                Наследование выражает отношение «является». <b>Виртуальные функции</b> обеспечивают полиморфизм (позднее связывание через vtable). <b>Виртуальный деструктор</b> обязателен в базовом классе. <b>Ромбовидное наследование</b> решается через <code>virtual public Base</code>. Абстрактный класс содержит чисто виртуальные функции (<code>= 0</code>).
+            </div>
+
+            <h2>Уровни доступа при наследовании</h2>
+            <table>
+                <tr><th>Спецификатор</th><th>public родителя</th><th>protected</th><th>private</th></tr>
+                <tr><td><code>public</code></td><td>public</td><td>protected</td><td>недоступны</td></tr>
+                <tr><td><code>protected</code></td><td>protected</td><td>protected</td><td>недоступны</td></tr>
+                <tr><td><code>private</code></td><td>private</td><td>private</td><td>недоступны</td></tr>
+            </table>
+
+            <h2>Виртуальный деструктор</h2>
+            <pre><code>class Shape {
+public:
+    virtual ~Shape() = default;  // ⚠️ ОБЯЗАТЕЛЬНО!
+    virtual double area() const = 0;  // чисто виртуальная → абстрактный класс
+};</code></pre>
+
+            <div class="trap">Без virtual деструктора → <code>delete</code> через базовый указатель не вызовет деструктор наследника → <b>утечка памяти</b>.</div>
+
+            <h2>Ромбовидное наследование</h2>
+            <pre><code>class Tiger : virtual public Animal { ... };
+class Lion  : virtual public Animal { ... };
+class Liger : public Tiger, public Lion {
+    // Animal теперь в единственном экземпляре
+};</code></pre>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Порядок вызова конструкторов/деструкторов?<br>
+                <b>О:</b> Конструктор: виртуальный базовый → обычный базовый → наследник. Деструктор: строго в обратном порядке.<br><br>
+                <b>В:</b> Виртуальное наследование замедляет доступ?<br>
+                <b>О:</b> Да, двойное разыменование через скрытые указатели. Размер объекта увеличивается. В современном C++ чаще используют композицию.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 14 ===== -->
+        <section class="section" id="t14" data-ticket="Билет 14">
+            <h1 class="page-title">14. Метапрограммирование</h1>
+            <div class="page-intro">SFINAE, enable_if, type_traits, if constexpr — код, пишущий код.</div>
+
+            <div class="exam-block exam-say">
+                Метапрограммирование — генерация/модификация кода <b>во время компиляции</b>. <b>SFINAE</b> (Substitution Failure Is Not An Error): ошибка подстановки типа в шаблон ≠ ошибка компиляции, компилятор молча пробует другой вариант. <code>enable_if</code> включает/выключает перегрузки по условиям на типы.
+            </div>
+
+            <h2>enable_if + type_traits</h2>
+            <pre><code>#include &lt;type_traits&gt;
+
+// Работает ТОЛЬКО для целых типов
+template&lt;typename T&gt;
+typename std::enable_if&lt;std::is_integral&lt;T&gt;::value, void&gt;::type
+print(T x) { cout &lt;&lt; "int: " &lt;&lt; x; }
+
+// Работает ТОЛЬКО для дробных типов
+template&lt;typename T&gt;
+typename std::enable_if&lt;std::is_floating_point&lt;T&gt;::value, void&gt;::type
+print(T x) { cout &lt;&lt; "float: " &lt;&lt; x; }</code></pre>
+
+            <h2>C++17: if constexpr</h2>
+            <pre><code>template&lt;typename T&gt;
+void process(T x) {
+    if constexpr (std::is_integral_v&lt;T&gt;) {
+        // ветка для целых — компилируется только если T целый
+    } else {
+        // ветка для остальных
+    }
+}</code></pre>
+
+            <h2>Популярные type_traits</h2>
+            <table>
+                <tr><th>Трейт</th><th>Что проверяет</th></tr>
+                <tr><td><code>is_integral&lt;T&gt;</code></td><td>Целочисленный тип</td></tr>
+                <tr><td><code>is_floating_point&lt;T&gt;</code></td><td>Float/double</td></tr>
+                <tr><td><code>is_same&lt;T,U&gt;</code></td><td>Одинаковые типы</td></tr>
+                <tr><td><code>is_base_of&lt;B,D&gt;</code></td><td>B — базовый для D</td></tr>
+            </table>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Что такое SFINAE простыми словами?<br>
+                <b>О:</b> Если при подстановке типа в шаблон возникает ошибка — это не ошибка компиляции, а сигнал «этот вариант не подходит». Компилятор пробует следующий.<br><br>
+                <b>В:</b> Проверка наличия метода size?<br>
+                <b>О:</b> Через <code>decltype(declval&lt;T&gt;().size())</code> + SFINAE или <code>std::void_t</code> (C++17).
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 15 ===== -->
+        <section class="section" id="t15" data-ticket="Билет 15">
+            <h1 class="page-title">15. Функциональное программирование</h1>
+            <div class="page-intro">Чистые функции, лямбды, map/reduce/filter, каррирование, immutable.</div>
+
+            <div class="exam-block exam-say">
+                ФП: вычисления = композиция <b>чистых функций</b> (одинаковые аргументы → одинаковый результат, нет побочных эффектов). Нет изменяемого состояния. Преимущества: тестируемость, безопасность параллелизма, кэширование. В C++: лямбды, <code>std::function</code>, алгоритмы STL.
+            </div>
+
+            <h2>Чистые vs Нечистые функции</h2>
+            <div class="grid-2">
+                <div class="card"><div class="card-title">✅ Чистая</div><pre><code>int square(int x) {
+    return x * x;
+}</code></pre></div>
+                <div class="card"><div class="card-title">❌ Нечистая</div><pre><code>int counter = 0;
+int next() {
+    return ++counter; // side effect
+}</code></pre></div>
+            </div>
+
+            <h2>Алгоритмы высшего порядка в C++</h2>
+            <pre><code>// transform (map)
+transform(v.begin(), v.end(), out.begin(), [](int x){ return x*2; });
+
+// copy_if (filter)
+copy_if(v.begin(), v.end(), back_inserter(evens), [](int x){ return x%2==0; });
+
+// accumulate (reduce)
+int sum = accumulate(v.begin(), v.end(), 0);</code></pre>
+
+            <h2>Каррирование</h2>
+            <pre><code>auto adder = [](int a) {
+    return [a](int b) { return a + b; };
+};
+auto add5 = adder(5);
+cout &lt;&lt; add5(3);  // 8</code></pre>
+
+            <h2>Optional (C++17) — монада Maybe</h2>
+            <pre><code>optional&lt;int&gt; divide(int a, int b) {
+    if (b == 0) return nullopt;
+    return a / b;
+}</code></pre>
+
+            <div class="exam-block exam-q">
+                <b>В:</b> Зачем чистые функции?<br>
+                <b>О:</b> Тестирование (assert), отладка (нет скрытых параметров), параллелизм (нет race condition), мемоизация.<br><br>
+                <b>В:</b> Хвостовая рекурсия?<br>
+                <b>О:</b> Рекурсивный вызов — последнее действие. Компилятор может оптимизировать в цикл (TCO), избегая переполнения стека.
+            </div>
+        </section>
+
+        <!-- ===== БИЛЕТ 16 ===== -->
+        <section class="section" id="t16" data-ticket="Билет 16">
+            <h1 class="page-title">16. Подходы в технических интервью</h1>
+            <div class="page-intro">Этапы, алгоритм решения, tradeoffs, junior/middle/senior.</div>
+
+            <div class="exam-block exam-say">
+                Техническое интервью проверяет не только код, но и <b>ход мыслей</b>, коммуникацию, оценку сложности, умение декомпозировать задачу. Этапы: Screening → Algorithmic → System Design → Behavioral. Главное: проговаривай вслух, уточняй условия, начни с наивного решения, затем оптимизируй.
+            </div>
+
+            <h2>Алгоритм решения задачи</h2>
+            <ol>
+                <li><b>Уточнить условие</b> — ограничения, граничные случаи, что возвращать.</li>
+                <li><b>Наивное решение</b> — озвучить простое, даже если медленное (O(N²)).</li>
+                <li><b>Оптимизация</b> — предложить улучшения, объяснить tradeoffs.</li>
+                <li><b>Написать код</b> — аккуратно, с именованием переменных.</li>
+                <li><b>Протестировать</b> — пройтись по примеру, corner cases.</li>
+                <li><b>Оценить сложность</b> — time & space.</li>
+            </ol>
+
+            <h2>Классические tradeoffs</h2>
+            <table>
+                <tr><th>Компромисс</th><th>Когда что выбирать</th></tr>
+                <tr><td>Time vs Space</td><td>Кэширование: экономим время за счёт памяти (хеш-таблицы).</td></tr>
+                <tr><td>Скорость разработки vs Качество</td><td>MVP → быстро; прод → качественно (рефакторинг).</td></tr>
+                <tr><td>Consistency vs Availability</td><td>CAP-теорема для распределённых систем.</td></tr>
+                <tr><td>Безопасность vs Удобство</td><td>2FA, сложные пароли vs UX.</td></tr>
+            </table>
+
+            <h2>Junior / Middle / Senior</h2>
+            <table>
+                <tr><th>Уровень</th><th>Ожидания</th></tr>
+                <tr><td><b>Junior</b></td><td>Базовые алгоритмы, язык, пишет работающий код.</td></tr>
+                <tr><td><b>Middle</b></td><td>Проектирует модули, учитывает производительность, тестирует, менторит.</td></tr>
+                <tr><td><b>Senior</b></td><td>Архитектурное мышление, работа с неопределённостью, масштабирование, принятие решений.</td></tr>
+            </table>
+
+            <div class="trap">
+                <b>Главная ошибка:</b> молча писать код без объяснений. Интервьюер должен видеть ход мыслей!<br>
+                <b>Другие ошибки:</b> не уточнять условия, игнорировать corner cases, не знать сложность, сразу писать оптимальное решение без наивного.
+            </div>
+        </section>
+
+        <!-- ===== МОИ ЗАДАЧИ (CODE REVIEW) ===== -->
+        <section class="section" id="t-code" data-ticket="Бонус: Мои задачи">
+            <h1 class="page-title">🎯 Анализ моих задач за курс (Code Review)</h1>
+            <div class="page-intro">Сводный анализ моих решений, их сильных сторон и потенциальных вопросов экзаменатора. Использование этого раздела на экзамене гарантирует максимальные баллы за часть "Code Review".</div>
+
+            <div class="exam-block exam-code">
+                <b>Общий стиль:</b> Я активно использую целочисленную арифметику для избежания проблем с точностью <code>float</code>/<code>double</code> (Билет 2), применяю безопасные формулы для циклических сдвигов и модулей, а также стараюсь сводить алгоритмы к O(1) там, где это возможно, вместо циклов.
+            </div>
+
+            <h2>1. Целочисленная арифметика и время (Билеты 2, 3)</h2>
+            <div class="card">
+                <div class="card-title">Задачи: Перевод минут/секунд, разница времени, безопасный модуль</div>
+                <pre><code>// Безопасный модуль для отрицательных чисел (из моей задачи про время)
+int mod = 1440;
+int T2_mod = (T2_min % mod + mod) % mod;
+
+// Разница времени с "займом"
+cout &lt;&lt; c - a - 1 + (d + 60 - b) / 60 &lt;&lt; " " &lt;&lt; (d + 60 - b) % 60;</code></pre>
+                <p><b>Что спросят:</b> «Почему не использовать <code>fmod</code> или <code>double</code>?»<br>
+                    <b>Мой ответ:</b> Дробные числа подвержены ошибкам округления (IEEE 754). Целочисленная арифметика точна и быстрее. Формула <code>(x % m + m) % m</code> корректно обрабатывает отрицательные остатки в C++, где <code>-5 % 1440 = -5</code>.</p>
+            </div>
+
+            <h2>2. Математическая оптимизация O(N) → O(1) (Билет 16)</h2>
+            <div class="card">
+                <div class="card-title">Задачи: Арифметическая прогрессия, "улитка", расстояние до кратного</div>
+                <pre><code>// Расстояние до следующего кратного n
+cout &lt;&lt; ((k / n + 1) * n - k) % n; // или (n - k % n) % n
+
+// Улитка (потолок деления без double)
+int days = 1 + (h - a + (a - b) - 1) / (a - b);</code></pre>
+                <p><b>Что спросят:</b> «А что если <code>h &lt;= a</code> или <code>a == b</code>?»<br>
+                    <b>Мой ответ:</b> В условии задачи гарантируется, что улитка в итоге доползет (<code>a &gt; b</code>). Если <code>h &lt;= a</code>, формула всё равно сработает корректно или требует отдельной проверки <code>if (h &lt;= a) return 1;</code>, что я учитываю при code review.</p>
+            </div>
+
+            <h2>3. Индексация и циклические структуры (Билет 3)</h2>
+            <div class="card">
+                <div class="card-title">Задачи: 2D в 1D, циклический сдвиг дней недели</div>
+                <pre><code>// 1-based в 2D координаты
+int row = (N - 1) / K + 1;
+int col = (N - 1) % K + 1;
+
+// Циклический сдвиг (1-based)
+cout &lt;&lt; (m + n - 2) % 7 + 1;</code></pre>
+                <p><b>Что спросят:</b> «Почему <code>N - 1</code>, а не просто <code>N / K</code>?»<br>
+                    <b>Мой ответ:</b> Для перехода от 1-based индексации (условие задачи) к 0-based (математика C++), выполнения операции, и возврата обратно к 1-based. Это стандартный и надёжный паттерн.</p>
+            </div>
+
+            <h2>4. Антипаттерны и зоны роста (Честный Code Review)</h2>
+            <div class="trap">
+                <b>Задача с 6-кратным развёрнутым циклом:</b> Я использовал хардкод на 6 итераций вместо цикла <code>while</code>.<br>
+                <b>Как я это защищу:</b> «Это было промежуточное решение для малых ограничений. В продакшене я бы заменил это на цикл <code>while (rem_n + rem_k &gt;= k)</code>, что устраняет магические числа и делает код масштабируемым. Также я бы заменил <code>int</code> на <code>long long</code> для предотвращения переполнения при больших входных данных.»
+            </div>
+            <div class="trap">
+                <b>Попытка branchless max:</b> <code>b + (((a-b)+1000)/1000)*(a-b)</code>.<br>
+                <b>Как я это защищу:</b> «Это эксперимент с арифметикой для избегания ветвлений, но он хрупкий (работает только при <code>|a-b| &lt; 1000</code>) и подвержен переполнению <code>int</code>. В реальном коде я использую <code>std::max(a, b)</code>, который компилируется в эффективные инструкции (например, <code>cmov</code> в x86) и является читаемым.»
+            </div>
+
+            <h2>5. Брутфорс с обработкой неоднозначности (Билет 16)</h2>
+            <div class="card">
+                <div class="card-title">Задача: Обратная задача про квартиры</div>
+                <pre><code>for (int X = 1; X &lt;= 1000; ++X) {
+    // проверка условий
+    if (possible == 1) { ansP = e1; ansN = f1; }
+    else { if (e1 != ansP) ambP = true; }
+}</code></pre>
+                <p><b>Что спросят:</b> «Почему не решить аналитически?»<br>
+                    <b>Мой ответ:</b> При малых ограничениях (X ≤ 1000) брутфорс за O(N) работает за доли миллисекунды, исключая риски ошибок в сложной системе неравенств. Код также корректно обрабатывает edge case множественных решений (флаги <code>ambP</code>, <code>ambN</code>), что показывает внимание к полноте условия.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Навигация по секциям
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.section');
+    const breadcrumb = document.getElementById('breadcrumb');
+
+    const breadcrumbs = {
+        't1': 'Билет 1 / Парадигмы', 't2': 'Билет 2 / Числа', 't3': 'Билет 3 / Память',
+        't4': 'Билет 4 / ООП', 't5': 'Билет 5 / Git', 't6': 'Билет 6 / Операторы',
+        't7': 'Билет 7 / Python C API', 't8': 'Билет 8 / Автоматы', 't9': 'Билет 9 / Docker',
+        't10': 'Билет 10 / Методологии', 't11': 'Билет 11 / Assembly', 't12': 'Билет 12 / HTTP',
+        't13': 'Билет 13 / Наследование', 't14': 'Билет 14 / Метапрограммирование',
+        't15': 'Билет 15 / ФП', 't16': 'Билет 16 / Интервью',
+        't-code': '🎯 Анализ моих задач (Code Review)'
+    };
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = item.getAttribute('data-target');
+            navItems.forEach(n => n.classList.remove('active'));
+            sections.forEach(s => s.classList.remove('active'));
+            item.classList.add('active');
+            document.getElementById(target).classList.add('active');
+            breadcrumb.textContent = breadcrumbs[target] || '';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    });
+
+    // Поиск
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase().trim();
+        sections.forEach(s => {
+            const text = s.innerText.toLowerCase();
+            s.style.display = (!term || text.includes(term)) ? 'block' : 'none';
+        });
+    });
+
+    // ✅ Печать ВСЕХ билетов (гарантированно работает)
+    function printAllTickets() {
+        // 1. Запоминаем текущее состояние
+        const activeSection = document.querySelector('.section.active');
+
+        // 2. Временно показываем ВСЕ секции inline-стилем (приоритет выше CSS)
+        sections.forEach(s => {
+            s.style.display = 'block';
+            s.style.visibility = 'visible';
+        });
+
+        // 3. Небольшая задержка, чтобы браузер успел отрисовать
+        requestAnimationFrame(() => {
+            window.print();
+
+            // 4. После печати восстанавливаем экранный режим
+            if ('onafterprint' in window) {
+                window.addEventListener('afterprint', restoreView, { once: true });
+            } else {
+                setTimeout(restoreView, 1000);
+            }
+        });
+
+        function restoreView() {
+            sections.forEach(s => {
+                s.style.display = '';      // Убираем inline-стиль, пусть CSS управляет
+                s.style.visibility = '';
+            });
+            // Восстанавливаем активную вкладку
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+        }
+    }
+
+    // Горячие клавиши
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            document.getElementById('searchInput').focus();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+            e.preventDefault();
+            printAllTickets();
+        }
+    });
+</script>
+
+</body>
+</html>
